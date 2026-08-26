@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trapti HomeBaker N Designer Cakes | Luxury Eggless Studio Bangalore</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: { 50: '#FDFBF7', 100: '#F9F5EC', 200: '#F3ECE1' },
+                        gold: { light: '#F3E5AB', DEFAULT: '#D4AF37', dark: '#AA8C2C' },
+                        choco: { light: '#6E4542', DEFAULT: '#4A2C2A', dark: '#2A1817' },
+                        google: '#FABB05',
+                        whatsapp: '#25D366'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .main-tab-btn { border-bottom: 3px solid transparent; color: #6E4542; transition: all 0.2s; font-weight: 500; }
+        .main-tab-btn.active { border-bottom: 3px solid #D4AF37; color: #D4AF37; font-weight: 600; }
+
+        .sub-tab-btn { transition: all 0.2s; white-space: nowrap; }
+        .sub-tab-btn.active { background-color: #4A2C2A; color: #FFFFFF; font-weight: 600; }
+
+        .menu-dots { flex-grow: 1; border-bottom: 2px dotted #D4AF37; margin: 0 15px; opacity: 0.4; position: relative; top: -6px; }
+    </style>
+</head>
+<body class="bg-cream-50 text-choco font-sans antialiased pb-16">
+
+    <!-- Top Header -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-gold/20 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="flex items-center justify-between py-4 border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-choco text-gold rounded-full flex items-center justify-center font-serif text-2xl font-bold shadow-md ring-2 ring-gold/40">T</div>
+                    <div>
+                        <h1 class="text-xl font-bold text-choco-dark leading-tight">Trapti HomeBaker N Designer Cakes</h1>
+                        <p class="text-xs text-choco-light font-medium">100% Pure Eggless • Custom Luxury Designer Cakes</p>
+                    </div>
+                </div>
+                <button onclick="openOrderModal('Bespoke Custom Cake', 'Custom Theme', 2000)" class="bg-whatsapp hover:bg-green-600 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md transition flex items-center gap-2">
+                    <span>Order on WhatsApp</span>
+                </button>
+            </div>
+
+            <!-- Profile Navigation Tabs -->
+            <nav class="flex space-x-8 overflow-x-auto hide-scrollbar text-sm">
+                <button onclick="switchMainTab('overview')" id="tab-btn-overview" class="main-tab-btn active py-3">Overview</button>
+                <button onclick="switchMainTab('menu')" id="tab-btn-menu" class="main-tab-btn py-3">Menu</button>
+                <button onclick="switchMainTab('reviews')" id="tab-btn-reviews" class="main-tab-btn py-3">Reviews</button>
+                <button onclick="switchMainTab('about')" id="tab-btn-about" class="main-tab-btn py-3">About</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pt-6">
+
+        <!-- ================= 1. OVERVIEW TAB ================= -->
+        <section id="content-overview" class="tab-content active space-y-6">
+            <div class="space-y-3">
+                <h2 class="text-2xl font-bold text-choco-dark font-serif">Luxury Custom Cakes in Bangalore</h2>
+                <div class="flex flex-wrap items-center gap-2 text-sm">
+                    <span class="font-bold text-choco-dark text-base">4.9</span>
+                    <div class="flex text-google text-sm">★★★★★</div>
+                    <button onclick="switchMainTab('reviews')" class="text-blue-600 hover:underline">(869 Google Reviews)</button>
+                    <span class="text-gold">•</span>
+                    <span class="px-2.5 py-0.5 bg-gold/15 text-gold-dark rounded-full text-xs font-semibold uppercase tracking-wider">100% Pure Eggless</span>
+                </div>
+            </div>
+
+            <!-- Quick Action Links -->
+            <div class="grid grid-cols-3 gap-3 py-2">
+                <a href="https://maps.app.goo.gl/z22zg8ekcFhqfaVeA" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-3.5 rounded-xl bg-white border border-gold/30 hover:shadow-md transition text-center">
+                    <div class="w-10 h-10 rounded-full bg-cream-100 text-gold-dark flex items-center justify-center mb-1.5 font-bold">
+                        📍
+                    </div>
+                    <span class="text-xs font-semibold text-choco-dark">Directions</span>
+                </a>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJGc1MCHYXrjsRXRw6SYy40I4" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-3.5 rounded-xl bg-white border border-gold/30 hover:shadow-md transition text-center">
+                    <div class="w-10 h-10 rounded-full bg-cream-100 text-google flex items-center justify-center mb-1.5 font-bold">
+                        ★
+                    </div>
+                    <span class="text-xs font-semibold text-choco-dark">Write Review</span>
+                </a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-3.5 rounded-xl bg-white border border-gold/30 hover:shadow-md transition text-center">
+                    <div class="w-10 h-10 rounded-full bg-cream-100 text-pink-600 flex items-center justify-center mb-1.5 font-bold">
+                        📸
+                    </div>
+                    <span class="text-xs font-semibold text-choco-dark">Instagram</span>
+                </a>
+            </div>
+
+            <!-- Service Features -->
+            <div class="bg-white p-5 rounded-2xl border border-gold/20 shadow-sm grid grid-cols-2 gap-3 text-sm text-choco">
+                <div class="flex items-center gap-2"><span class="text-green-600 font-bold">✓</span> Doorstep Delivery Across Bangalore</div>
+                <div class="flex items-center gap-2"><span class="text-green-600 font-bold">✓</span> Takeaway Available</div>
+                <div class="flex items-center gap-2"><span class="text-green-600 font-bold">✓</span> Google Pay / NFC Accepted</div>
+                <div class="flex items-center gap-2"><span class="text-green-600 font-bold">✓</span> Free Parking Available</div>
+            </div>
+
+            <!-- Profile Summary Box -->
+            <div class="bg-cream-100 p-5 rounded-2xl border border-gold/30 text-sm text-choco-light leading-relaxed">
+                <span class="font-bold text-choco-dark block mb-1">Customer Summary from Google Reviews:</span>
+                People say this home baker offers delicious, fresh, and moist cakes with perfectly balanced sweetness, including excellent eggless and customized options. They also highlight the beautiful, unique designs and creative artistry, matching reference images flawlessly.
+            </div>
+        </section>
+
+        <!-- ================= 2. MENU TAB ================= -->
+        <section id="content-menu" class="tab-content space-y-6">
+            <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1" id="sub-menu-nav">
+                <button onclick="filterMenuCategory('Overview')" class="sub-tab-btn active px-4 py-1.5 rounded-full text-xs font-medium border border-choco/30">Overview</button>
+                <button onclick="filterMenuCategory('Anniversary Special Cake')" class="sub-tab-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white text-choco border border-gray-200">Anniversary Special Cake</button>
+                <button onclick="filterMenuCategory('Engagement Cake')" class="sub-tab-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white text-choco border border-gray-200">Engagement Cake</button>
+                <button onclick="filterMenuCategory('Kids & Theme Cakes')" class="sub-tab-btn px-4 py-1.5 rounded-full text-xs font-medium bg-white text-choco border border-gray-200">Kids & Theme Cakes</button>
+            </div>
+
+            <!-- Highlights -->
+            <div id="highlights-wrapper" class="space-y-3">
+                <h3 class="text-lg font-bold text-choco-dark font-serif">Highlights</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="highlights-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Items List -->
+            <div class="space-y-4 pt-2">
+                <h3 class="text-lg font-bold text-choco-dark font-serif" id="category-title-heading">All Items</h3>
+                <div class="divide-y divide-gold/15 bg-white p-6 rounded-2xl border border-gold/20 shadow-sm" id="menu-list-container">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. REVIEWS TAB ================= -->
+        <section id="content-reviews" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-gold/20 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-3">
+                        <span class="text-5xl font-extrabold text-choco-dark font-serif">4.9</span>
+                        <div>
+                            <div class="flex text-google text-lg">★★★★★</div>
+                            <span class="text-xs text-choco-light font-medium">869 Verified Google Reviews</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://search.google.com/local/writereview?placeid=ChIJGc1MCHYXrjsRXRw6SYy40I4" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-full shadow transition">
+                    Write a Review on Google
+                </a>
+            </div>
+
+            <!-- Review Filter Badges -->
+            <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1" id="review-filters">
+                <button onclick="filterReviewList('All')" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-choco text-white flex-shrink-0">All</button>
+                <button onclick="filterReviewList('Recent')" class="px-4 py-1.5 rounded-full text-xs font-medium bg-white text-choco border border-gray-200 flex-shrink-0">Recently Posted</button>
+                <button onclick="filterReviewList(5)" class="px-4 py-1.5 rounded-full text-xs font-medium bg-white text-choco border border-gray-200 flex-shrink-0">5 ★</button>
+                <button onclick="filterReviewList(4)" class="px-4 py-1.5 rounded-full text-xs font-medium bg-white text-choco border border-gray-200 flex-shrink-0">4 ★</button>
+            </div>
+
+            <!-- Reviews Stream -->
+            <div class="space-y-4" id="reviews-list-container">
+                <!-- Populated via JS -->
+            </div>
+            
+            <button id="btn-load-more-reviews" onclick="loadMoreReviews()" class="w-full py-3 border border-gold/40 text-choco rounded-xl text-sm font-semibold hover:bg-white transition hidden">
+                Load All Reviews
+            </button>
+        </section>
+
+        <!-- ================= 4. ABOUT TAB ================= -->
+        <section id="content-about" class="tab-content space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-gold/20 shadow-sm space-y-4">
+                <h3 class="font-bold text-choco-dark text-lg font-serif">Studio Information</h3>
+                <div class="space-y-3 text-sm text-choco-light leading-relaxed">
+                    <p><strong class="text-choco">Designer Artist & Owner:</strong> Trapti Jain</p>
+                    <p><strong class="text-choco">Address:</strong> Near Elements Mall, Thanisandra Main Road, Kothanur, Bangalore, Karnataka 560077</p>
+                    <p><strong class="text-choco">Hours:</strong> Monday – Sunday (8:00 AM – 9:00 PM)</p>
+                    <p><strong class="text-choco">USP:</strong> 100% Pure Eggless, ultra-hygienic home-baked celebration cakes customized strictly to client vision.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= MODAL: INSTANT CAKE ORDER ================= -->
+    <div id="order-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-gold/30 overflow-hidden transform transition-all">
+            <div class="px-6 py-4 bg-choco text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-lg font-serif" id="modal-cake-title">Configure Order</h3>
+                    <p class="text-xs text-gold-light" id="modal-cake-subtitle">100% Pure Eggless</p>
+                </div>
+                <button onclick="closeOrderModal()" class="text-white hover:text-gold text-2xl leading-none">&times;</button>
+            </div>
+
+            <div class="p-6 space-y-4 text-sm">
+                <!-- Delivery / Takeaway Switch -->
+                <div>
+                    <label class="block font-semibold text-choco mb-1.5">Fulfillment Option *</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="flex items-center justify-center gap-2 p-2.5 rounded-lg border border-gold/30 cursor-pointer hover:bg-cream-50 text-xs font-semibold">
+                            <input type="radio" name="fulfillment" value="Doorstep Delivery" checked class="text-choco focus:ring-gold">
+                            <span>🚚 Delivery</span>
+                        </label>
+                        <label class="flex items-center justify-center gap-2 p-2.5 rounded-lg border border-gold/30 cursor-pointer hover:bg-cream-50 text-xs font-semibold">
+                            <input type="radio" name="fulfillment" value="Self Takeaway" class="text-choco focus:ring-gold">
+                            <span>🛍️ Takeaway</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Weight and Tiers -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-semibold text-choco mb-1">Weight</label>
+                        <select id="modal-cake-weight" class="w-full border border-gray-300 rounded-lg p-2.5 bg-white outline-none focus:ring-1 focus:ring-gold text-sm">
+                            <option value="1 kg">1.0 KG</option>
+                            <option value="2 kg" selected>2.0 KG</option>
+                            <option value="3 kg">3.0 KG</option>
+                            <option value="4 kg">4.0 KG</option>
+                            <option value="5 kg">5.0 KG</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-choco mb-1">Structure</label>
+                        <select id="modal-cake-tier" class="w-full border border-gray-300 rounded-lg p-2.5 bg-white outline-none focus:ring-1 focus:ring-gold text-sm">
+                            <option value="Single Tier">Single Tier</option>
+                            <option value="2-Tier Structure">2-Tier Setup</option>
+                            <option value="3-Tier Structure">3-Tier Setup</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Custom Message -->
+                <div>
+                    <label class="block font-semibold text-choco mb-1">Message on Cake / Custom Notes</label>
+                    <textarea id="modal-cake-notes" rows="2" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm outline-none focus:ring-1 focus:ring-gold" placeholder="e.g. 'Happy Birthday Aarav', will share reference photo..."></textarea>
+                </div>
+
+                <button onclick="confirmAndSendWhatsApp()" class="w-full py-3.5 bg-whatsapp hover:bg-green-600 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                    <span>Send Order to WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT APP LOGIC ================= -->
+    <script>
+        const OWNER_PHONE = "919916299150";
+
+        const highlightsDB = [
+            {
+                title: "Spiderman Cake",
+                badge: "Popular",
+                category: "Kids & Theme Cakes",
+                image: "https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=600&auto=format&fit=crop",
+                price: "Custom Quote",
+                weight: "2 kg"
+            },
+            {
+                title: "Cocomelon Theme Cake",
+                badge: "Popular",
+                category: "Kids & Theme Cakes",
+                image: "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=80&w=600&auto=format&fit=crop",
+                price: "Custom Quote",
+                weight: "2 kg"
+            },
+            {
+                title: "Blooming Flower Anniversary Cake",
+                badge: "Popular",
+                category: "Anniversary Special Cake",
+                image: "https://images.unsplash.com/photo-1562777717-b6aff3460e70?q=80&w=600&auto=format&fit=crop",
+                price: 6000,
+                weight: "4 kg"
+            }
+        ];
+
+        const menuDB = [
+            { id: 1, title: "Blooming flower Anniversary Cake", category: "Anniversary Special Cake", desc: "Flavour: Chocolate Nutella 2-Tier, 4kg. Delivery available.", price: 6000 },
+            { id: 2, title: "Silver Jubilee Anniversary Cake", category: "Anniversary Special Cake", desc: "Flavour: Mixed Fruits 3-Tier, 5kg Cake.", price: 6500 },
+            { id: 3, title: "Sweet Couple Anniversary Cake", category: "Anniversary Special Cake", desc: "Flavour: Premium Pineapple 2-Tier, 2kg Cake.", price: 3000 },
+            { id: 4, title: "Platter Anniversary Cake", category: "Anniversary Special Cake", desc: "Gift Platter Cake. Flavour: Blueberry 1kg.", price: 2000 },
+            { id: 5, title: "Beautiful 2-Tier Engagement Cake", category: "Engagement Cake", desc: "Flavour: Vanilla Strawberry fusion, 5kg Cake.", price: 6500 },
+            { id: 6, title: "Ring Ceremony Special", category: "Engagement Cake", desc: "2-Tier luxury fondant finish, 2kg Cake.", price: 3200 },
+            { id: 7, title: "Carousel Candy Castle Theme Cake", category: "Kids & Theme Cakes", desc: "Grand 10kg rotational castle design.", price: 15000 },
+            { id: 8, title: "Frozen Theme Rotation Cake", category: "Kids & Theme Cakes", desc: "3kg magical ice wonderland setup.", price: 4500 }
+        ];
+
+        const reviewsDB = [
+            {
+                name: "Kishor Kumar",
+                badge: "Local Guide · 4 reviews · 7 photos",
+                rating: 5,
+                timeAgo: "6 months ago",
+                timestamp: Date.now() - (180 * 24 * 60 * 60 * 1000),
+                text: "I've been ordering cakes from her for more than 2 years now, and the experience has been consistently amazing. It started with my daughter's 3rd birthday cake, and since then I've ordered cakes for many occasions—birthdays, anniversaries...",
+                ownerReply: "Thank you Mr. Kishor for your amazing feedback and trusting me from last 3 years for any occasion 🤝 🤝 ...",
+                replyTimeAgo: "6 months ago"
+            },
+            {
+                name: "Sneha Reddy",
+                badge: "2 reviews",
+                rating: 5,
+                timeAgo: "25 minutes ago",
+                timestamp: Date.now() - (25 * 60 * 1000),
+                text: "Absolutely stunning cake for our engagement! The detail was flawless and the eggless chocolate truffle was a massive hit among all the guests.",
+                ownerReply: "Thank you so much Sneha! Glad we could make your special day sweeter.",
+                replyTimeAgo: "10 minutes ago"
+            },
+            {
+                name: "Amit Sharma",
+                badge: "12 reviews",
+                rating: 4,
+                timeAgo: "3 hours ago",
+                timestamp: Date.now() - (3 * 60 * 60 * 1000),
+                text: "Good taste and delivery was on time. The design matched the photo I shared. Highly recommend the butterscotch flavor.",
+                ownerReply: null,
+                replyTimeAgo: null
+            },
+            {
+                name: "Priya M",
+                badge: "Local Guide · 15 reviews",
+                rating: 5,
+                timeAgo: "2 days ago",
+                timestamp: Date.now() - (2 * 24 * 60 * 60 * 1000),
+                text: "Best eggless home baker in Bangalore! Super hygienic setup and flawless communication.",
+                ownerReply: "Thank you Priya for visiting our kitchen and for the lovely review!",
+                replyTimeAgo: "1 day ago"
+            }
+        ];
+
+        function switchMainTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.main-tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`content-${tabName}`).classList.add('active');
+            document.getElementById(`tab-btn-${tabName}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderHighlights() {
+            const grid = document.getElementById("highlights-grid");
+            grid.innerHTML = highlightsDB.map(item => `
+                <div onclick="openOrderModal('${item.title}', '${item.category}', '${item.price}')" class="group relative rounded-2xl overflow-hidden shadow-sm border border-gold/20 cursor-pointer bg-gray-100 aspect-square">
+                    <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-between p-3">
+                        <span class="self-start px-2 py-0.5 bg-black/60 backdrop-blur-md text-[10px] font-semibold text-white rounded-md">${item.badge}</span>
+                        <div>
+                            <p class="text-white text-xs font-bold leading-snug">${item.title}</p>
+                            <span class="text-[10px] text-gold-light">Tap to book</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMenuList(items) {
+            const container = document.getElementById("menu-list-container");
+            container.innerHTML = items.map(item => `
+                <div class="py-4 flex justify-between items-start gap-4">
+                    <div>
+                        <h4 class="font-bold text-choco-dark text-sm md:text-base">${item.title}</h4>
+                        <p class="text-xs text-choco-light mt-1 leading-relaxed">${item.desc}</p>
+                    </div>
+                    <div class="text-right flex flex-col items-end flex-shrink-0">
+                        <span class="font-bold text-gold-dark text-sm md:text-base">${typeof item.price === 'number' ? '₹' + item.price.toLocaleString() : item.price}</span>
+                        <button onclick="openOrderModal('${item.title}', '${item.category}', '${item.price}')" class="mt-2 px-4 py-1.5 bg-choco hover:bg-choco-dark text-white rounded-full text-xs font-semibold shadow-sm transition">
+                            Book
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterMenuCategory(category) {
+            document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+                const active = btn.innerText === category;
+                btn.classList.toggle('active', active);
+                btn.classList.toggle('bg-white', !active);
+                btn.classList.toggle('text-choco', !active);
+            });
+
+            const highlightsWrapper = document.getElementById('highlights-wrapper');
+            const titleHeading = document.getElementById('category-title-heading');
+
+            if (category === 'Overview') {
+                highlightsWrapper.classList.remove('hidden');
+                titleHeading.innerText = "All Items";
+                renderMenuList(menuDB);
+            } else {
+                highlightsWrapper.classList.add('hidden');
+                titleHeading.innerText = category;
+                const filtered = menuDB.filter(i => i.category === category);
+                renderMenuList(filtered);
+            }
+        }
+
+        let reviewLimit = 3;
+        function renderReviews(reviews) {
+            const container = document.getElementById("reviews-list-container");
+            const toShow = reviews.slice(0, reviewLimit);
+
+            container.innerHTML = toShow.map(rev => `
+                <div class="bg-white p-5 rounded-2xl border border-gold/20 shadow-sm space-y-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-cream-200 text-choco font-bold flex items-center justify-center text-sm">
+                            ${rev.name.charAt(0)}
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-sm text-choco-dark">${rev.name}</h4>
+                            <p class="text-[11px] text-gray-500">${rev.badge}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-google text-xs">
+                            ${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)}
+                        </div>
+                        <span class="text-xs text-gray-400 font-medium">${rev.timeAgo}</span>
+                    </div>
+                    <p class="text-sm text-choco leading-relaxed">${rev.text}</p>
+                    ${rev.ownerReply ? `
+                        <div class="mt-3 pl-4 border-l-2 border-gold/40">
+                            <p class="text-xs font-semibold text-choco-dark">Response from the owner <span class="text-gray-400 font-normal ml-2">${rev.replyTimeAgo}</span></p>
+                            <p class="text-xs text-choco-light mt-1">${rev.ownerReply}</p>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+
+            const loadMoreBtn = document.getElementById('btn-load-more-reviews');
+            loadMoreBtn.classList.toggle('hidden', reviews.length <= reviewLimit);
+        }
+
+        function filterReviewList(criteria) {
+            document.querySelectorAll('#review-filters button').forEach(b => {
+                b.className = "px-4 py-1.5 rounded-full text-xs font-medium bg-white text-choco border border-gray-200 flex-shrink-0";
+            });
+            event.target.className = "px-4 py-1.5 rounded-full text-xs font-semibold bg-choco text-white flex-shrink-0";
+
+            reviewLimit = 3;
+            let filtered = [...reviewsDB];
+            if (criteria === 'Recent') filtered.sort((a, b) => b.timestamp - a.timestamp);
+            else if (typeof criteria === 'number') filtered = filtered.filter(r => r.rating === criteria);
+            renderReviews(filtered);
+        }
+
+        function loadMoreReviews() {
+            reviewLimit = 999;
+            renderReviews(reviewsDB);
+        }
+
+        let currentModalCake = { title: '', category: '', price: '' };
+
+        function openOrderModal(title, category, price) {
+            currentModalCake = { title, category, price };
+            document.getElementById('modal-cake-title').innerText = title;
+            document.getElementById('modal-cake-subtitle').innerText = `${category} • 100% Pure Eggless`;
+            document.getElementById('order-modal').classList.remove('hidden');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.add('hidden');
+        }
+
+        function confirmAndSendWhatsApp() {
+            const fulfillment = document.querySelector('input[name="fulfillment"]:checked').value;
+            const weight = document.getElementById('modal-cake-weight').value;
+            const tier = document.getElementById('modal-cake-tier').value;
+            const notes = document.getElementById('modal-cake-notes').value || "None provided";
+
+            const message = 
+`Hello Trapti HomeBaker! 👋
+
+I would like to place/inquire about a custom cake order from your website:
+
+🎂 *Cake Item:* ${currentModalCake.title}
+📂 *Category:* ${currentModalCake.category}
+⚖️ *Weight:* ${weight}
+🏛️ *Structure:* ${tier}
+🚚 *Service:* ${fulfillment}
+🌿 *Dietary:* 100% Pure Eggless
+
+📝 *Message / Custom Instructions:*
+${notes}
+
+Could you please confirm the availability and estimated pricing? Thank you!`;
+
+            window.open(`https://wa.me/${OWNER_PHONE}?text=${encodeURIComponent(message)}`, '_blank');
+            closeOrderModal();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderHighlights();
+            renderMenuList(menuDB);
+            renderReviews(reviewsDB);
+        });
+    </script>
+</body>
+</html>
